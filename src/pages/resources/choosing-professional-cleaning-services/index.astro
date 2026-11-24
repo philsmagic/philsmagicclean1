@@ -7,7 +7,7 @@
 import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
 import CtaBand from "@/components/CtaBand.astro";
-import { breadcrumbs } from "@/data/schema";
+import { breadcrumbs, itemList } from "@/data/schema";
 
 const path = "/resources/choosing-professional-cleaning-services";
 const title = "How to choose professional cleaning services";
@@ -20,6 +20,11 @@ const schema = [
     { name: "Resources", path: "/resources" },
     { name: "Choosing and managing professional cleaning services", path },
   ]),
+  itemList(path, "Professional cleaning guides", [
+    { name: "How do you choose a professional cleaning company?", path: `${path}/how-to-choose-a-cleaning-company` },
+    { name: "What is the difference between one-time, deep, and recurring cleaning?", path: `${path}/one-time-deep-and-recurring-cleaning` },
+    { name: "What should you expect from a professional cleaning service?", path: `${path}/what-to-expect` },
+  ])
 ];
 
 // Static TOC after the H1 + definition (AEO S2 §E/§K), built from this page's own H2s.
@@ -47,7 +52,7 @@ const toc = [
       Learn how to choose and use professional cleaning services, from evaluating cleaning companies and selecting the right service approach to preparing for an appointment and knowing what to expect before, during, and after cleaning.
     </p>
     <div class="brand-rule max-w-xs my-6"></div>
-    <Toc items={toc} />
+    <Toc questions items={toc} />
 
     <div class="max-w-3xl">
       <section>
@@ -58,27 +63,24 @@ const toc = [
       </section>
 
       <section>
-        <h2 id="how-to-choose-a-cleaning-company" class="text-2xl md:text-3xl mt-10 mb-4">How do you choose a professional cleaning company?</h2>
+        <h2 id="how-to-choose-a-cleaning-company" class="text-2xl md:text-3xl mt-10 mb-4"><a href="/resources/choosing-professional-cleaning-services/how-to-choose-a-cleaning-company" class="q-link">How do you choose a professional cleaning company?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           Choose a professional cleaning company by evaluating its services, experience, insurance, customer reviews, scheduling, communication, and pricing. Learn what to ask before hiring, what a professional cleaning quote should include, and how to compare providers based on equivalent cleaning scopes and service requirements.
         </p>
-        <p class="mb-5"><a href="/resources/choosing-professional-cleaning-services/how-to-choose-a-cleaning-company" class="font-bold">Compare cleaning companies</a></p>
       </section>
 
       <section>
-        <h2 id="one-time-deep-and-recurring-cleaning" class="text-2xl md:text-3xl mt-10 mb-4">What is the difference between one-time, deep, and recurring cleaning?</h2>
+        <h2 id="one-time-deep-and-recurring-cleaning" class="text-2xl md:text-3xl mt-10 mb-4"><a href="/resources/choosing-professional-cleaning-services/one-time-deep-and-recurring-cleaning" class="q-link">What is the difference between one-time, deep, and recurring cleaning?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           One-time and recurring cleaning describe how frequently service occurs, while deep cleaning describes the extent of the work. Learn how each approach differs, how recurring cleaning schedules work, and how to choose the right combination of service frequency and cleaning scope for your home or business.
         </p>
-        <p class="mb-5"><a href="/resources/choosing-professional-cleaning-services/one-time-deep-and-recurring-cleaning" class="font-bold">Explore cleaning service options</a></p>
       </section>
 
       <section>
-        <h2 id="what-to-expect" class="text-2xl md:text-3xl mt-10 mb-4">What should you expect from a professional cleaning service?</h2>
+        <h2 id="what-to-expect" class="text-2xl md:text-3xl mt-10 mb-4"><a href="/resources/choosing-professional-cleaning-services/what-to-expect" class="q-link">What should you expect from a professional cleaning service?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           A professional cleaning service should follow an agreed scope, complete the specified work, follow property access instructions, and provide a clear process for questions or concerns. Learn how to prepare, what happens when cleaners arrive, how long service can take, whether you need to be present, and what to review afterward.
         </p>
-        <p class="mb-5"><a href="/resources/choosing-professional-cleaning-services/what-to-expect" class="font-bold">Understand the cleaning process</a></p>
       </section>
     </div>
   </article>

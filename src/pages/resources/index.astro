@@ -7,7 +7,7 @@
 import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
 import CtaBand from "@/components/CtaBand.astro";
-import { breadcrumbs } from "@/data/schema";
+import { breadcrumbs, itemList } from "@/data/schema";
 
 const path = "/resources";
 const title = "Cleaning resources | Phil’s Magic Cleaning";
@@ -22,7 +22,7 @@ const toc = [
   { id: "window-cleaning", label: "Professional window cleaning overview" }
 ];
 ---
-<Base {title} {description} {path} schema={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Resources", path }])]}>
+<Base {title} {description} {path} schema={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Resources", path }]), itemList(path, "Cleaning resource centers", toc.map((t) => ({ name: t.label, path: `/resources/${t.id}` })))]}>
   <section class="container mx-auto px-4 max-w-7xl py-12">
     <nav aria-label="Breadcrumb" class="text-sm text-muted mb-4">
       <ol class="flex gap-2">
@@ -37,23 +37,21 @@ const toc = [
       Explore professional cleaning resources for Peninsula homes and businesses, including Phil’s Magic Cleaning announcements, practical cleaning advice and guides to choosing, scheduling, and using professional cleaning services.
     </p>
     <div class="brand-rule max-w-xs my-6"></div>
-    <Toc items={toc} />
+    <Toc questions items={toc} />
 
     <div class="max-w-3xl space-y-10 mt-12">
       <section id="blog" class="border-b border-line pb-10">
-        <h2 class="text-2xl md:text-3xl mb-3">Blog: Phil’s Magic Cleaning news and announcements</h2>
+        <h2 class="text-2xl md:text-3xl mb-3"><a href="/resources/blog" class="q-link">Blog: Phil’s Magic Cleaning news and announcements</a></h2>
         <p class="text-lg leading-relaxed mb-4">
           Get the latest Phil’s Magic Cleaning news, including service announcements, scheduling and invoicing updates, and other changes affecting customers across the Peninsula.
         </p>
-        <p><a href="/resources/blog">Read Phil’s Magic Cleaning news</a></p>
       </section>
 
       <section id="choosing-professional-cleaning-services">
-        <h2 class="text-2xl md:text-3xl mb-3">How to choose and use professional cleaning services: a resource center</h2>
+        <h2 class="text-2xl md:text-3xl mb-3"><a href="/resources/choosing-professional-cleaning-services" class="q-link">How to choose and use professional cleaning services: a resource center</a></h2>
         <p class="text-lg leading-relaxed mb-4">
           Learn how to choose and use professional cleaning services, from evaluating cleaning companies and comparing service options to preparing for an appointment and knowing what to expect before, during, and after cleaning.
         </p>
-        <p><a href="/resources/choosing-professional-cleaning-services">Explore professional cleaning guides</a></p>
       </section>
 
       <!-- COPY: her 2026-10-06 17:45 block ("Professional cleaning services overview") linked to the commercial center but its text
@@ -62,20 +60,18 @@ const toc = [
            professional cleaning services, including how to evaluate cleaning companies, compare one-time, deep, and recurring
            cleaning options, and know what to expect before, during, and after a professional cleaning appointment." -->
       <section id="commercial-cleaning" class="border-t border-line pt-10">
-        <h2 class="text-2xl md:text-3xl mb-3">Commercial and janitorial cleaning: a resource center for Peninsula businesses</h2>
+        <h2 class="text-2xl md:text-3xl mb-3"><a href="/resources/commercial-cleaning" class="q-link">Commercial and janitorial cleaning: a resource center for Peninsula businesses</a></h2>
         <p class="text-lg leading-relaxed mb-4">
           Explore commercial and janitorial cleaning resources for Peninsula businesses, including what services can cover, how to evaluate cleaning companies, and how cleaning needs differ by business type and facility use.
         </p>
-        <p><a href="/resources/commercial-cleaning">Go to the commercial cleaning resource center</a></p>
       </section>
 
       <!-- The copywriter, 2026-10-07 "Last Resources section": added verbatim. -->
       <section id="window-cleaning" class="border-t border-line pt-10">
-        <h2 class="text-2xl md:text-3xl mb-3">Professional window cleaning overview</h2>
+        <h2 class="text-2xl md:text-3xl mb-3"><a href="/resources/window-cleaning" class="q-link">Professional window cleaning overview</a></h2>
         <p class="text-lg leading-relaxed mb-4">
           This hub provides an overview of professional window cleaning for homeowners and businesses, including what services can include, DIY versus professional cleaning, choosing a provider, cleaning frequency, post-construction cleanup, and cleaning hard-to-reach and multi-story windows.
         </p>
-        <p><a href="/resources/window-cleaning">Go to the window cleaning resource center</a></p>
       </section>
     </div>
   </section>

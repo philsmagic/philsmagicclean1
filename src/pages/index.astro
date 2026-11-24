@@ -83,11 +83,11 @@ const stats = [
 ];
 
 const toc = [
-  { id: "janitorial", label: "Commercial and janitorial cleaning services" },
-  { id: "services", label: "Cleaning services we offer" },
-  { id: "cleaning-resources", label: "Cleaning resources" },
-  { id: "reviews", label: "What people say" },
-  { id: "why-phils-magic", label: "Why choose Phil's Magic Cleaning" },
+  { id: "janitorial", label: "What commercial and janitorial cleaning services does Phil's Magic Cleaning provide?" },
+  { id: "services", label: "What cleaning services does Phil's Magic Cleaning offer?" },
+  { id: "cleaning-resources", label: "What should you know about professional cleaning services?" },
+  { id: "reviews", label: "Why Are Neighbors Asking for Phil's Number?" },
+  { id: "why-phils-magic", label: "Why choose Phil's Magic Cleaning?" },
 ];
 ---
 <Base {title} {description} {path}>
@@ -110,7 +110,7 @@ const toc = [
             <a href={`tel:${BUSINESS.phoneE164}`} class="btn btn-outline">Get a free estimate</a>
             <a href="/window-cleaning" class="btn btn-outline">Schedule window cleaning</a>
           </div>
-          <Toc items={toc} />
+          <Toc questions items={toc} />
         </div>
         <div class="flex-shrink-0 w-full md:w-80">
           <div class="border border-line rounded-lg p-6 flex flex-col items-center shadow-sm">

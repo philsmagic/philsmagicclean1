@@ -136,3 +136,19 @@ export function blogPosting(opts: {
     publisher: { "@id": ORG_ID },
   };
 }
+
+/** Hub / resource-index guide list (ItemList), in on-page order. */
+export function itemList(path: string, name: string, items: { name: string; path: string }[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${SITE_URL}${path}#guides`,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: `${SITE_URL}${it.path}`,
+    })),
+  };
+}

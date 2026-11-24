@@ -11,6 +11,7 @@
  */
 import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
+import { questionIndex } from "@/data/qindex";
 import Faq from "@/components/Faq.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import { BUSINESS, REQUEST_FORM_URL } from "@/data/site";
@@ -135,7 +136,7 @@ const toc = [
     </p>
     <div class="brand-rule max-w-xs my-6"></div>
 
-    <Toc items={toc} />
+    <Toc questions items={questionIndex(toc, faq)} />
 
     <section class="py-10 border-t border-line max-w-3xl">
       <h2 id="available-services" class="text-3xl md:text-4xl mb-4">What cleaning services are available?</h2>

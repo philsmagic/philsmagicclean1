@@ -9,7 +9,7 @@ import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import { JANITORIAL_FORM_URL } from "@/data/site";
-import { breadcrumbs } from "@/data/schema";
+import { breadcrumbs, itemList } from "@/data/schema";
 
 const path = "/resources/commercial-cleaning";
 const title = "Commercial & janitorial cleaning resource center";
@@ -22,6 +22,12 @@ const schema = [
     { name: "Resources", path: "/resources" },
     { name: "Commercial and janitorial cleaning", path },
   ]),
+  itemList(path, "Commercial cleaning guides", [
+    { name: "What is commercial cleaning, and what services does it include?", path: `${path}/what-is-commercial-cleaning` },
+    { name: "How do you choose a commercial cleaning company?", path: `${path}/how-to-choose-a-commercial-cleaning-company` },
+    { name: "What cleaning services do restaurants, retail stores, salons, and other customer-facing businesses need?", path: `${path}/customer-facing-businesses` },
+    { name: "What cleaning services do offices and professional spaces need?", path: `${path}/offices-and-professional-spaces` },
+  ])
 ];
 
 // Static TOC after the H1 + definition (AEO S2 §E/§K), built from this page's own H2s.
@@ -55,7 +61,7 @@ const toc = [
       Explore commercial and janitorial cleaning resources for Peninsula businesses, including what services can cover, how to evaluate cleaning companies, and how cleaning needs differ by business type and facility use.
     </p>
     <div class="brand-rule max-w-xs my-6"></div>
-    <Toc items={toc} />
+    <Toc questions items={toc.filter((t) => t.id !== "more-information")} />
 
     <div class="max-w-3xl">
       <section>
@@ -66,36 +72,32 @@ const toc = [
       </section>
 
       <section>
-        <h2 id="what-is-commercial-cleaning" class="text-2xl md:text-3xl mt-10 mb-4">What is commercial cleaning, and what services does it include?</h2>
+        <h2 id="what-is-commercial-cleaning" class="text-2xl md:text-3xl mt-10 mb-4"><a href={`${path}/what-is-commercial-cleaning`} class="q-link">What is commercial cleaning, and what services does it include?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           Commercial cleaning covers professional cleaning for offices, restaurants, storefronts, medical and dental offices, salons, gyms, and other business properties. Learn which areas commercial cleaning can cover, how commercial and janitorial services differ, and how businesses can define a cleaning scope based on their facility and requirements.
         </p>
-        <p class="mb-5"><a href={`${path}/what-is-commercial-cleaning`} class="font-bold">Explore commercial cleaning services</a></p>
       </section>
 
       <section>
-        <h2 id="how-to-choose-a-commercial-cleaning-company" class="text-2xl md:text-3xl mt-10 mb-4">How do you choose a commercial cleaning company?</h2>
+        <h2 id="how-to-choose-a-commercial-cleaning-company" class="text-2xl md:text-3xl mt-10 mb-4"><a href={`${path}/how-to-choose-a-commercial-cleaning-company`} class="q-link">How do you choose a commercial cleaning company?</a></h2>
         <!-- COPY: hub description for this H2 duplicated the customer-facing paragraph; used the article's own definition. Original: "Restaurants, retail stores, salons, gyms, offices, and other customer-facing businesses have different commercial cleaning priorities. Learn how to identify the customer, employee, and shared areas that require attention, what to include in a facility-specific cleaning checklist, and how to prioritize cleaning based on how each space is used." -->
         <p class="text-lg leading-relaxed mb-5">
           Choose a commercial cleaning company by evaluating its experience, insurance, scope of work, scheduling, references, communication, and quality-control process. Compare providers using the same facility requirements to determine which company best fits your business.
         </p>
-        <p class="mb-5"><a href={`${path}/how-to-choose-a-commercial-cleaning-company`} class="font-bold">Compare commercial cleaning companies</a></p>
       </section>
 
       <section>
-        <h2 id="customer-facing-businesses" class="text-2xl md:text-3xl mt-10 mb-4">What cleaning services do restaurants, retail stores, salons, and other customer-facing businesses need?</h2>
+        <h2 id="customer-facing-businesses" class="text-2xl md:text-3xl mt-10 mb-4"><a href={`${path}/customer-facing-businesses`} class="q-link">What cleaning services do restaurants, retail stores, salons, and other customer-facing businesses need?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           Restaurants, retail stores, salons, gyms, offices, and other customer-facing businesses have different commercial cleaning priorities. Learn which customer, employee, and shared areas can require attention, what to include in a facility-specific cleaning checklist, and how to prioritize cleaning based on how each space is used.
         </p>
-        <p class="mb-5"><a href={`${path}/customer-facing-businesses`} class="font-bold">Identify your cleaning needs</a></p>
       </section>
 
       <section>
-        <h2 id="offices-and-professional-spaces" class="text-2xl md:text-3xl mt-10 mb-4">What cleaning services do offices and professional spaces need?</h2>
+        <h2 id="offices-and-professional-spaces" class="text-2xl md:text-3xl mt-10 mb-4"><a href={`${path}/offices-and-professional-spaces`} class="q-link">What cleaning services do offices and professional spaces need?</a></h2>
         <p class="text-lg leading-relaxed mb-5">
           Offices and professional spaces need cleaning matched to their workplace layout, employee and visitor use, and shared facilities. Learn what professional office cleaning includes, which areas need regular attention, what belongs on an office cleaning checklist, and how to establish scheduling and service requirements.
         </p>
-        <p class="mb-5"><a href={`${path}/offices-and-professional-spaces`} class="font-bold">Plan your office cleaning</a></p>
       </section>
 
       <section>

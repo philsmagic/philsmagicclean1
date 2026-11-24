@@ -9,7 +9,7 @@ import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import { REQUEST_FORM_URL } from "@/data/site";
-import { breadcrumbs } from "@/data/schema";
+import { breadcrumbs, itemList } from "@/data/schema";
 import { HUB, HUB_NAME, ARTICLES } from "./_articles";
 
 const path = HUB;
@@ -32,6 +32,7 @@ const schema = [
     { name: "Resources", path: "/resources" },
     { name: HUB_NAME, path },
   ]),
+  itemList(path, "Window cleaning guides", sections.map(({ a }) => ({ name: a.title, path: a.href })))
 ];
 
 // Static TOC after the H1 + definition (AEO S2 §E/§K), built from this page's own H2s.
@@ -59,7 +60,7 @@ const toc = [
       This resource center explains professional window cleaning for homeowners and businesses, including what services can include, DIY versus professional cleaning, choosing a provider, cleaning frequency, post-construction cleanup, and hard-to-reach windows.
     </p>
     <div class="brand-rule max-w-xs my-6"></div>
-    <Toc items={toc} />
+    <Toc questions items={toc} />
 
     <div class="max-w-3xl">
       <section>
@@ -71,9 +72,8 @@ const toc = [
 
       {sections.map(({ id, a }) => (
         <section>
-          <h2 id={id} class="text-2xl md:text-3xl mt-10 mb-4">{a.title}</h2>
+          <h2 id={id} class="text-2xl md:text-3xl mt-10 mb-4"><a href={a.href} class="q-link">{a.title}</a></h2>
           <p class="text-lg leading-relaxed mb-5">{a.blurb}</p>
-          <p class="mb-5"><a href={a.href} class="font-bold">{a.linkText}</a></p>
         </section>
       ))}
 

@@ -8,6 +8,7 @@
  */
 import Base from "@/layouts/Base.astro";
 import Toc from "@/components/Toc.astro";
+import { questionIndex } from "@/data/qindex";
 import Faq from "@/components/Faq.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import { BUSINESS, REQUEST_FORM_URL } from "@/data/site";
@@ -126,7 +127,7 @@ const toc = [
       <a href={`tel:${BUSINESS.phoneE164}`} class="btn btn-outline">Or call {BUSINESS.phoneDisplay}</a>
     </div>
 
-    <Toc items={toc} />
+    <Toc questions items={questionIndex(toc, faq)} />
 
     <section class="py-10 border-t border-line max-w-3xl">
       <h2 id="services-provided" class="text-3xl md:text-4xl mb-4">What window cleaning services does Phil’s Magic Cleaning provide?</h2>
