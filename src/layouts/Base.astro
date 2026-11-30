@@ -106,6 +106,22 @@ const graph = [organization, person, website, webPage(path, title, description),
         }
       }
 
+      // GA4 recommended event `generate_lead`: ONE per visit, on the first lead
+      // action (quote_click or phone_tap), so Google Ads can count a single lead
+      // per visitor. quote_click/phone_tap keep firing on every click as detail.
+      // The event name is a GA4 key event: never rename it.
+      function sendLead(method, requestType) {
+        try {
+          if (sessionStorage.getItem('pm_lead_sent')) return;
+          sessionStorage.setItem('pm_lead_sent', '1');
+        } catch (err) { /* storage blocked: still send */ }
+        gtag('event', 'generate_lead', {
+          lead_method: method,
+          request_type: requestType,
+          page_path: location.pathname
+        });
+      }
+
       // GA4 key event `phone_tap`: every tel: click on every route (header, footer,
       // buttons, inline numbers). The event name is a GA4 key event: never rename it.
       document.addEventListener('click', function (e) {
@@ -116,6 +132,7 @@ const graph = [organization, person, website, webPage(path, title, description),
           link_text: (a.textContent || '').trim().slice(0, 60),
           page_path: location.pathname
         });
+        sendLead('phone', 'call');
       }, true);
 
       // A click through to a Jobber request form is the conversion that
@@ -134,6 +151,7 @@ const graph = [organization, person, website, webPage(path, title, description),
           link_url: a.href,
           page_path: location.pathname
         });
+        sendLead('quote_form', janitorial ? 'janitorial' : 'general');
       }, true);
     })();
   </script>
