@@ -67,7 +67,7 @@ const graph = [organization, person, website, webPage(path, title, description),
        fired from a preview are indistinguishable from real quote requests and
        poison the before/after baseline. The hostname check is the gate; the
        build mode alone is not enough because `astro preview` is a PROD build. -->
-  <script is:inline define:vars={{ GA_ID, META_PIXEL_ID, PROD_HOSTS }}>
+  <script is:inline define:vars={{ GA_ID, META_PIXEL_ID, PROD_HOSTS, IS_NOT_FOUND: path === "/404" }}>
     (function () {
       var h = location.hostname;
       window.__pmAnalytics = PROD_HOSTS.indexOf(h) !== -1;
@@ -110,7 +110,17 @@ const graph = [organization, person, website, webPage(path, title, description),
       // action (quote_click or phone_tap), so Google Ads can count a single lead
       // per visitor. quote_click/phone_tap keep firing on every click as detail.
       // The event name is a GA4 key event: never rename it.
-      function sendLead(method, requestType) {
+      // Where on the page a lead button sits, so we can see which button earns
+      // the leads. An explicit data-cta wins; otherwise header / footer / inline.
+      function ctaLocation(a) {
+        var tagged = a.closest('[data-cta]');
+        if (tagged) return tagged.getAttribute('data-cta');
+        if (a.closest('header')) return 'header';
+        if (a.closest('footer')) return 'footer';
+        return 'inline';
+      }
+
+      function sendLead(method, requestType, cta) {
         try {
           if (sessionStorage.getItem('pm_lead_sent')) return;
           sessionStorage.setItem('pm_lead_sent', '1');
@@ -118,6 +128,7 @@ const graph = [organization, person, website, webPage(path, title, description),
         gtag('event', 'generate_lead', {
           lead_method: method,
           request_type: requestType,
+          cta_location: cta,
           page_path: location.pathname
         });
       }
@@ -130,9 +141,10 @@ const graph = [organization, person, website, webPage(path, title, description),
         gtag('event', 'phone_tap', {
           phone_number: a.getAttribute('href').replace('tel:', ''),
           link_text: (a.textContent || '').trim().slice(0, 60),
+          cta_location: ctaLocation(a),
           page_path: location.pathname
         });
-        sendLead('phone', 'call');
+        sendLead('phone', 'call', ctaLocation(a));
       }, true);
 
       // A click through to a Jobber request form is the conversion that
@@ -149,10 +161,42 @@ const graph = [organization, person, website, webPage(path, title, description),
         gtag('event', 'quote_click', {
           request_type: janitorial ? 'janitorial' : 'general',
           link_url: a.href,
+          cta_location: ctaLocation(a),
           page_path: location.pathname
         });
-        sendLead('quote_form', janitorial ? 'janitorial' : 'general');
+        sendLead('quote_form', janitorial ? 'janitorial' : 'general', ctaLocation(a));
       }, true);
+
+      // `email_tap`: any mailto: click. Not a key event unless an email link is
+      // added to /contact.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href^="mailto:"]');
+        if (!a) return;
+        gtag('event', 'email_tap', {
+          cta_location: ctaLocation(a),
+          page_path: location.pathname
+        });
+      }, true);
+
+      // `pricing_view`: the window-cleaning price list came into view (once per page).
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('pricing');
+        if (!el || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (en) { return en.isIntersecting; })) return;
+          io.disconnect();
+          gtag('event', 'pricing_view', { page_path: location.pathname });
+        }, { threshold: 0.5 });
+        io.observe(el);
+      });
+
+      // `page_not_found`: a visitor landed on the 404 page; the path shows the broken link.
+      if (IS_NOT_FOUND) {
+        gtag('event', 'page_not_found', {
+          page_path: location.pathname,
+          page_referrer: document.referrer || '(none)'
+        });
+      }
     })();
   </script>
   <!-- No <noscript> pixel image: it cannot be hostname-gated and would ping Meta from previews. -->
