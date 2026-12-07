@@ -85,7 +85,19 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
   };
 }
 
-export function service(path: string, name: string, description: string) {
+/** Who a service is for. "consumer" = Audience, "business" = BusinessAudience. */
+export type ServiceAudience = { kind: "consumer" | "business"; types: string[] };
+
+export function service(
+  path: string,
+  name: string,
+  description: string,
+  audience: ServiceAudience[] = [],
+) {
+  const aud = audience.map((a) => ({
+    "@type": a.kind === "business" ? "BusinessAudience" : "Audience",
+    audienceType: a.types.length === 1 ? a.types[0] : a.types,
+  }));
   return {
     "@type": "Service",
     "@id": `${SITE_URL}${path}#service`,
@@ -94,6 +106,7 @@ export function service(path: string, name: string, description: string) {
     serviceType: name,
     provider: { "@id": ORG_ID },
     areaServed: SERVICE_AREA.map((city) => ({ "@type": "City", name: city })),
+    ...(aud.length ? { audience: aud.length === 1 ? aud[0] : aud } : {}),
     url: `${SITE_URL}${path}`,
   };
 }

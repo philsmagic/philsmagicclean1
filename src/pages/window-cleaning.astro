@@ -99,7 +99,10 @@ const toc = [
   {path}
   schema={[
     breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Window Cleaning", path }]),
-    service(path, "Window Cleaning", description),
+    service(path, "Window Cleaning", description, [
+      { kind: "consumer", types: ["Homeowners"] },
+      { kind: "business", types: ["Businesses"] },
+    ]),
     faqPage(path, faq),
   ]}
 >
