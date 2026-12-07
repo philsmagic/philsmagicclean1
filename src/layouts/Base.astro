@@ -67,7 +67,7 @@ const graph = [organization, person, website, webPage(path, title, description),
        fired from a preview are indistinguishable from real quote requests and
        poison the before/after baseline. The hostname check is the gate; the
        build mode alone is not enough because `astro preview` is a PROD build. -->
-  <script is:inline define:vars={{ GA_ID, META_PIXEL_ID, PROD_HOSTS, IS_NOT_FOUND: path === "/404" }}>
+  <script is:inline define:vars={{ GA_ID, META_PIXEL_ID, PROD_HOSTS, IS_NOT_FOUND: path === "/404", IS_FORM_THANKS: path === "/thank-you-janitorial" }}>
     (function () {
       var h = location.hostname;
       window.__pmAnalytics = PROD_HOSTS.indexOf(h) !== -1;
@@ -189,6 +189,15 @@ const graph = [organization, person, website, webPage(path, title, description),
         }, { threshold: 0.5 });
         io.observe(el);
       });
+
+      // `lead_form_thanks`: someone who sent the instant form in a Facebook or
+      // Instagram ad tapped through to the thank-you page. Deliberately NOT Meta
+      // `Lead` or GA4 `generate_lead`: Meta already counted that lead in the form,
+      // and a second Lead would double it.
+      if (IS_FORM_THANKS) {
+        gtag('event', 'lead_form_thanks', { page_path: location.pathname });
+        fbq('trackCustom', 'LeadFormThanks', { content_name: 'Janitorial instant form' });
+      }
 
       // `page_not_found`: a visitor landed on the 404 page; the path shows the broken link.
       if (IS_NOT_FOUND) {

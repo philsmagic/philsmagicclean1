@@ -37,7 +37,7 @@ export default defineConfig({
   build: { format: "file", inlineStylesheets: "always" }, // critical CSS inline — no render-blocking stylesheet (AEO S2 §H)
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith("/404"),
+      filter: (page) => !page.endsWith("/404") && !page.endsWith("/thank-you-janitorial"), // noindex pages stay out
       // Blog posts: their own published/modified date. Every other page: the last commit that
       // changed its content (see lastChanged). Never a per-build date (AEO S2 §F / S1 §M).
       serialize: (item) => {

@@ -1,0 +1,62 @@
+---
+/**
+ * Thank-you page for quote requests sent through the instant form in our
+ * Facebook and Instagram janitorial ads. Reached only from the form's
+ * thank-you button: kept out of search (noindex) and out of the sitemap.
+ * The page view is counted in the layout (see Base.astro).
+ */
+import Base from "@/layouts/Base.astro";
+import { BUSINESS, SERVICE_AREA } from "@/data/site";
+
+const path = "/thank-you-janitorial";
+const title = "Thanks for your request | Phil's Magic Cleaning";
+const description =
+  "Phil's Magic Cleaning received your cleaning quote request. Here is what happens next, and how to reach us sooner.";
+const tel = `tel:${BUSINESS.phoneE164}`;
+---
+<Base {title} {description} {path} noindex>
+  <article class="container mx-auto px-4 max-w-3xl py-12">
+    <p class="eyebrow">Request received</p>
+    <h1 class="text-4xl md:text-5xl mb-4">Thanks, your cleaning quote request is in</h1>
+    <p class="text-lg text-muted leading-relaxed">
+      {BUSINESS.name} received the request you sent through our Facebook or Instagram ad. We'll call or text you at the number you gave us to talk through your space and prepare your free estimate.
+    </p>
+    <div class="brand-rule max-w-xs my-6"></div>
+
+    <section class="mt-8">
+      <h2 id="what-happens-next" class="text-2xl mb-3">What happens next</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li>We contact you to confirm your location, the type of space and the areas that need cleaning.</li>
+        <li>We ask whether you want one-time or recurring service, and when cleaning fits around your operating hours.</li>
+        <li>We send your free estimate.</li>
+      </ol>
+    </section>
+
+    <section class="mt-10">
+      <h2 id="reach-us-sooner" class="text-2xl mb-3">Want to talk sooner?</h2>
+      <p>Call or text {BUSINESS.phoneDisplay}. {BUSINESS.hours.display}</p>
+      <p class="mt-6" data-cta="thank-you">
+        <a href={tel} class="btn btn-action">Call {BUSINESS.phoneDisplay}</a>
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 id="why-phils-magic" class="text-2xl mb-3">Why businesses choose Phil's Magic Cleaning</h2>
+      <ul class="list-disc pl-6 space-y-1">
+        <li>{BUSINESS.rating.value}★ rating on Google.</li>
+        <li>Licensed and insured.</li>
+        <li>Cleaning scheduled around your operating hours.</li>
+        <li>Serving {SERVICE_AREA.join(", ")}.</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 id="our-services" class="text-2xl mb-3">Our services</h2>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><a href="/janitorial-cleaning">Commercial and janitorial cleaning</a></li>
+        <li><a href="/window-cleaning">Window cleaning</a></li>
+        <li><a href="/reviews">Customer reviews</a></li>
+      </ul>
+    </section>
+  </article>
+</Base>
