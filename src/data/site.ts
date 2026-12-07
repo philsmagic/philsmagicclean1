@@ -96,8 +96,9 @@ export const FOOTER_LINKS = [
   { label: "How to Book", href: "/book" },
 ];
 
-/** Privacy policy and terms: approved 2026-10-12 (legal/PRIVACY-2026-10-12.md, TERMS-2026-10-12.md). */
-export const LEGAL_UPDATED = "2026-10-12";
+/** Privacy policy and terms: approved 2026-10-12 (legal/PRIVACY-2026-10-12.md, TERMS-2026-10-12.md).
+ *  Privacy updated 2026-12-06: quote requests sent through a form inside Facebook/Instagram ads. */
+export const LEGAL_UPDATED = "2026-12-06";
 
 /** Analytics fire ONLY on these hostnames. Localhost and previews send nothing (see Base.astro). */
 export const PROD_HOSTS = ["philsmagicclean.com", "www.philsmagicclean.com"];
