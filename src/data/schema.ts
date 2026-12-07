@@ -7,9 +7,12 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const addr = BUSINESS.address;
 
-/** The one canonical Organization entity, as a LocalBusiness subtype. */
+/**
+ * The one canonical Organization entity. Plain LocalBusiness: schema.org has no cleaning or
+ * janitorial subtype, and HomeAndConstructionBusiness is for contractors.
+ */
 export const organization = {
-  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@type": "LocalBusiness",
   "@id": ORG_ID,
   name: BUSINESS.name,
   url: SITE_URL,
